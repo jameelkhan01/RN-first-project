@@ -1,6 +1,7 @@
 import { View, Text, TextInput, TouchableOpacity, Alert } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -19,7 +20,7 @@ const LoginPage = () => {
     };
   }, [send]);
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Text style={styles.heading}>Login</Text>
       <TextInput
         placeholder="Email"
@@ -41,19 +42,20 @@ const LoginPage = () => {
       <TouchableOpacity style={styles.button} onPress={() => setSend(true)}>
         <Text style={styles.buttonText}>Login</Text>
       </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   );
 };
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingTop: 40,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+    // paddingHorizontal: 20,
     backgroundColor: '#f0f0f0',
   },
   heading: {
+    backgroundColor: 'red',
+    lineHeight: 30,
     marginTop: 30,
     fontSize: 20,
     fontWeight: 'bold',
