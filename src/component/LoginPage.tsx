@@ -2,6 +2,11 @@ import { View, Text, TextInput, TouchableOpacity, Alert } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+
 const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -54,18 +59,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#f0f0f0',
   },
   heading: {
-    backgroundColor: 'red',
-    lineHeight: 30,
-    marginTop: 30,
+    backgroundColor: '#4c20ef',
+    marginTop: hp('30%'),
     fontSize: 20,
     fontWeight: 'bold',
     textAlign: 'center',
     marginBottom: 30,
-    color: '#1c22d8ff',
+    color: '#fff',
   },
   input: {
-    width: '100%',
-    height: 40,
+    width: wp('80%'),
+    height: hp('8%'),
     borderColor: '#ccc',
     borderWidth: 1,
     marginBottom: 20,
@@ -74,14 +78,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     fontSize: 16,
     color: '#333',
+    marginLeft: wp('10%'),
   },
   button: {
-    width: '100%',
+    width: wp('70%'),
+    height: hp('8%'),
     backgroundColor: '#954efaff',
     paddingVertical: 15,
     borderRadius: 10,
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: hp('7%'),
+    marginLeft: wp('10%'),
   },
   buttonText: {
     color: '#fff',
